@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bank account simulator</title>
+<style>
+body{margin:0;background:#0d0b1f;color:#eef;font-family:Segoe UI,sans-serif}
+main{max-width:640px;margin:auto;padding:24px}
+h1{color:#a3e635;text-shadow:0 0 14px #a3e635}
+input,select,button{font:inherit;padding:10px;margin:4px 0;border-radius:6px;border:1px solid #a3e635;background:#17142e;color:#eef;box-sizing:border-box}
+input,select{width:100%}
+button{cursor:pointer}
+button:hover,button:focus{background:#a3e635;color:#0d0b1f;box-shadow:0 0 14px #a3e635}
+pre{background:#07060f;border:1px solid #a3e635;border-radius:6px;padding:14px;white-space:pre-wrap;min-height:80px}
+</style></head><body><main><h1>Bank account simulator</h1><form id="f" onsubmit="return false">
+<label>Account number<input name="id"></label>
+<label>Holder name (new account)<input name="name"></label>
+<label>Type<select name="type"><option>Regular</option><option>Savings</option></select></label>
+<label>Amount in rupees<input name="amt"></label>
+<button type="button" value="create">Create account</button>
+<button type="button" value="dep">Deposit</button>
+<button type="button" value="wd">Withdraw</button>
+<button type="button" value="interest">Add interest</button>
+<button type="button" value="bal">Check balance</button>
+<button type="button" value="hist">Show history</button>
+</form><pre id="out">Results appear here.</pre></main>
+<script>
+document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
+  const d=new URLSearchParams(new FormData(document.getElementById('f')));
+  d.set('action',b.value);
+  const out=document.getElementById('out');
+  try{out.textContent=await (await fetch('/',{method:'POST',body:d})).text();}
+  catch(e){out.textContent='Java server is not running. Start it and try again.';}
+});
+</script></body></html>

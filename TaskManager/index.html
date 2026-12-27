@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>File-based task manager</title>
+<style>
+body{margin:0;background:#0d0b1f;color:#eef;font-family:Segoe UI,sans-serif}
+main{max-width:640px;margin:auto;padding:24px}
+h1{color:#fbbf24;text-shadow:0 0 14px #fbbf24}
+input,select,button{font:inherit;padding:10px;margin:4px 0;border-radius:6px;border:1px solid #fbbf24;background:#17142e;color:#eef;box-sizing:border-box}
+input,select{width:100%}
+button{cursor:pointer}
+button:hover,button:focus{background:#fbbf24;color:#0d0b1f;box-shadow:0 0 14px #fbbf24}
+pre{background:#07060f;border:1px solid #fbbf24;border-radius:6px;padding:14px;white-space:pre-wrap;min-height:80px}
+</style></head><body><main><h1>File-based task manager</h1><form id="f" onsubmit="return false">
+<label>New task<input name="title"></label>
+<label>Task number (to complete or delete)<input name="num"></label>
+<button type="button" value="add">Add task</button>
+<button type="button" value="list">List tasks</button>
+<button type="button" value="done">Complete task</button>
+<button type="button" value="del">Delete task</button>
+</form><pre id="out">Results appear here.</pre></main>
+<script>
+document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
+  const d=new URLSearchParams(new FormData(document.getElementById('f')));
+  d.set('action',b.value);
+  const out=document.getElementById('out');
+  try{out.textContent=await (await fetch('/',{method:'POST',body:d})).text();}
+  catch(e){out.textContent='Java server is not running. Start it and try again.';}
+});
+</script></body></html>

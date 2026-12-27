@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Employee payroll system</title>
+<style>
+body{margin:0;background:#0d0b1f;color:#eef;font-family:Segoe UI,sans-serif}
+main{max-width:640px;margin:auto;padding:24px}
+h1{color:#f472b6;text-shadow:0 0 14px #f472b6}
+input,select,button{font:inherit;padding:10px;margin:4px 0;border-radius:6px;border:1px solid #f472b6;background:#17142e;color:#eef;box-sizing:border-box}
+input,select{width:100%}
+button{cursor:pointer}
+button:hover,button:focus{background:#f472b6;color:#0d0b1f;box-shadow:0 0 14px #f472b6}
+pre{background:#07060f;border:1px solid #f472b6;border-radius:6px;padding:14px;white-space:pre-wrap;min-height:80px}
+</style></head><body><main><h1>Employee payroll system</h1><form id="f" onsubmit="return false">
+<label>Employee ID (for search)<input name="id"></label>
+<button type="button" value="name">Sort by name</button>
+<button type="button" value="pay">Sort by pay</button>
+<button type="button" value="search">Search by ID</button>
+<button type="button" value="summary">Payroll summary</button>
+</form><pre id="out">Results appear here.</pre></main>
+<script>
+document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
+  const d=new URLSearchParams(new FormData(document.getElementById('f')));
+  d.set('action',b.value);
+  const out=document.getElementById('out');
+  try{out.textContent=await (await fetch('/',{method:'POST',body:d})).text();}
+  catch(e){out.textContent='Java server is not running. Start it and try again.';}
+});
+</script></body></html>
